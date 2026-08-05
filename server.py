@@ -1,5 +1,6 @@
 import logging
 import sys
+import asyncio
 from contextlib import asynccontextmanager
 from fastmcp import FastMCP
 from notebooklm import NotebookLMClient
@@ -80,6 +81,7 @@ async def ask_notebook(notebook_id: str, question: str):
     """Ask a question based on the sources in a specific notebook."""
     client = await get_client()
     result = await client.chat.ask(notebook_id, question)
+    await asyncio.sleep(2)
     return {"answer": result.text, "sources": [s.title for s in result.sources]}
 
 @mcp.tool()
